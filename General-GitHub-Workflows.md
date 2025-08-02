@@ -12,6 +12,6 @@ on:
 
 jobs:
   release:
-    uses: ArDoCo/actions/.github/workflows/github-release.yml@main
+    uses: ardoco/actions/.github/workflows/github-release.yml@main
     
 ```

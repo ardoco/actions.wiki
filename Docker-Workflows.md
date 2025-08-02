@@ -14,7 +14,7 @@ on:
 
 jobs:
   publish:
-    uses: ArDoCo/actions/.github/workflows/docker.yml@main
+    uses: ardoco/actions/.github/workflows/docker.yml@main
     with:
       image-name: "myimage"
       push: true

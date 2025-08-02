@@ -27,7 +27,7 @@ on:
 
 jobs:
   verify:
-    uses: ArDoCo/actions/.github/workflows/maven.yml@main
+    uses: ardoco/actions/.github/workflows/maven.yml@main
     with:
       deploy: false
       with-submodules: true
@@ -55,37 +55,13 @@ on:
 
 jobs:
   publish:
-    uses: ArDoCo/actions/.github/workflows/maven.yml@main
+    uses: ardoco/actions/.github/workflows/maven.yml@main
     with:
       deploy: true
     secrets:
       CENTRAL_USER: ${{secrets.CENTRAL_USER}}
       CENTRAL_TOKEN: ${{secrets.CENTRAL_TOKEN}}
       GPG_KEY: ${{secrets.GPG_KEY}}
-```
-
-## sonarcloud.yml
-Verify a maven project via sonarcloud
-
-```yml
-name: Sonar Cloud
-
-on:
-  push:
-  pull_request:
-    types: [opened, synchronize, reopened]
-
-  # Allows you to run this workflow manually from the Actions tab
-  workflow_dispatch:
-
-jobs:
-  sonarcloud:
-    if: ${{ github.actor != 'dependabot[bot]' }} 
-    uses: ArDoCo/actions/.github/workflows/sonarcloud.yml@main
-    with:
-      with-submodules: true
-    secrets:
-      SONAR_TOKEN: ${{secrets.SONAR_TOKEN}}
 ```
 
 ## maven-update.yml
@@ -108,7 +84,7 @@ on:
 
 jobs:
   update:
-    uses: ArDoCo/actions/.github/workflows/maven-update.yml@main
+    uses: ardoco/actions/.github/workflows/maven-update.yml@main
     secrets:
       # Needs to be a personal access token to push as a certain user; otherwise actions won't be triggered.
       PAT: ${{ secrets.PAT }}
@@ -130,7 +106,7 @@ on:
 
 jobs:
   update:
-    uses: ArDoCo/actions/.github/workflows/maven-release.yml@main
+    uses: ardoco/actions/.github/workflows/maven-release.yml@main
     secrets:
       # Needs to be a personal access token to push as a certain user; otherwise actions won't be triggered.
       PAT: ${{ secrets.PAT }}
@@ -160,7 +136,7 @@ on:
         required: true
 jobs:
   release:
-    uses: ArDoCo/actions/.github/workflows/maven-manual-release.yml@main
+    uses: ardoco/actions/.github/workflows/maven-manual-release.yml@main
     secrets:
       # Needs to be a personal access token to push as a certain user; otherwise actions won't be triggered.
       PAT: ${{ secrets.PAT }}
